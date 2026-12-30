@@ -5,5 +5,5 @@ Pagina unica aggiornabile per le collane di Marco (SoulReef Lab): Favole dal Mon
 da stampare, Coloriamo!, Impara a Colorare, Nino e Lina.
 
 Il QR nei libri punta qui: per aggiornare link Amazon e nuovi volumi basta modificare
-`LINK_AMAZON` e le liste in `index.html`, senza toccare copertine o pagine degli album.
+le liste `VOLUMI`, `IMPARA` e `TEMI` in fondo a `index.html` (il link Amazon è l'ultimo valore di ogni riga: `null` = «In arrivo»), senza toccare copertine o pagine degli album.
 Niente account, pubblicità o tracciamento.

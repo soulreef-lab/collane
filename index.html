@@ -3,145 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le nostre collane — Favole dal Mondo, Coloriamo!, Impara a Colorare</title>
-<meta name="description" content="Favole dal Mondo: la geografia per bambini fino a 7 anni. Giro del mondo paese per paese con favole da leggere e colorare, passaporti da collezionare, app gratuita e album da colorare.">
+<title>Le nostre collane: libri da leggere e colorare | SoulReef Lab</title>
+<meta name="description" content="Impara a Colorare, Scuola di disegno, Favole dal Mondo e Mondo Vero: libri e app per bambini dai 2 ai 9 anni. Scegli un paese, leggi tre favole e raccogli i timbri nel passaporto.">
 <style>
-:root{--blu:#173a6b;--oro:#c99a2e;--carta:#fff8ec;--inchiostro:#26303d;--azzurro:#dff0fb;--verde:#2e7d5b;--rosso:#c0503c}
-*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;color:var(--inchiostro);background:var(--carta);line-height:1.55}
-header{background:linear-gradient(160deg,var(--blu),#2a5b9e);color:#fff;text-align:center;padding:2.2rem 1rem 1.8rem}
-header .occhiello{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:#ffd98a;margin:0}
-h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.4rem);margin:.3rem 0}
-header p{max-width:44rem;margin:.4rem auto;font-size:1.05rem}
-.badge{display:inline-block;background:var(--oro);color:#231a00;font-weight:bold;border-radius:999px;padding:.3rem .9rem;margin-top:.7rem}
-nav{position:sticky;top:0;background:#fffdf7;border-bottom:2px solid #f0dfba;display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .7rem;z-index:5}
-nav a{white-space:nowrap;color:var(--blu);text-decoration:none;font-weight:bold;font-size:.9rem;padding:.35rem .7rem;border-radius:999px;background:var(--azzurro)}
-main{max-width:68rem;margin:auto;padding:1rem}
-section{margin:2.2rem 0}
-h2{font-family:Georgia,serif;color:var(--blu);font-size:clamp(1.5rem,4vw,2.1rem);margin:.2rem 0}
-.sotto{max-width:46rem}
-.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-top:1rem}
-.libro{background:#fff;border:2px solid #f0dfba;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:.7rem}
-.libro img{width:100%;aspect-ratio:17/22;object-fit:cover;display:block}
-.libro h3{margin:.55rem .4rem .15rem;font-size:1rem;color:var(--blu)}
-.libro p{margin:.1rem .5rem;font-size:.82rem}
-.stato{display:inline-block;font-size:.75rem;font-weight:bold;border-radius:999px;padding:.15rem .6rem;margin-top:.4rem;background:#f3e5c3;color:#6b5200}
-.stato.presto{background:#e3e3e3;color:#555}
-.carte{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
-.carta{background:#fff;border:2px solid #f0dfba;border-radius:16px;padding:1.1rem}
-.carta h3{color:var(--blu);margin:.1rem 0 .4rem;font-family:Georgia,serif}
-.btn{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font-weight:bold;border-radius:999px;padding:.65rem 1.2rem;margin-top:.6rem}
-.btn.oro{background:var(--oro);color:#231a00}.btn.blu{background:var(--blu)}
-.passaporti{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.passaporti span{border:2px dashed var(--oro);border-radius:999px;padding:.35rem .9rem;font-weight:bold;background:#fff;color:var(--blu)}
-.guide{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
-.guide img{width:150px;border-radius:16px;border:2px solid #f0dfba}
-footer{background:var(--blu);color:#dbe7f5;text-align:center;padding:1.6rem 1rem;margin-top:2.5rem;font-size:.9rem}
-footer a{color:#ffd98a}
+@font-face{font-family:Andika;src:url(font/andika-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Andika;src:url(font/andika-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--blu:#173a6b;--cielo:#bfe3f7;--oro:#ffcf4d;--carta:#fff8ec;--verde:#1f7a50;--rosso:#c4472f;--testo:#26303d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:17px/1.55 Andika,Verdana,sans-serif;color:var(--testo);background:var(--carta);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blu)}
+h1,h2,h3{color:var(--blu);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem)}
+h2{font-size:clamp(1.7rem,3.8vw,2.4rem)}
+h3{font-size:1.2rem}
+p{margin:.6rem 0 0}
+section,header.eroe,footer{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.intro{max-width:62ch}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+/* barra */
+.barra{position:sticky;top:0;z-index:9;background:#fff;border-bottom:2px solid var(--cielo);padding:0 max(5vw,16px)}
+.barra .in{display:flex;align-items:center;gap:20px;min-height:60px}
+.barra b{color:var(--blu);white-space:nowrap}
+.barra nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.barra nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:700;border-radius:10px}
+.barra nav a:hover{background:var(--cielo)}
+/* bottoni */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;background:var(--blu);color:#fff;font:700 1rem/1.2 Andika,Verdana,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#0f2b52}
+.btn.oro{background:var(--oro);color:#2b2100}.btn.oro:hover{background:#f5bd24}
+.btn.amz{background:var(--verde)}
+.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* apertura */
+.eroe{background:linear-gradient(#8fcdf0,var(--cielo) 60%,#e5f4fb);position:relative;padding-bottom:clamp(90px,11vw,150px);overflow:hidden}
+.eroe .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;position:relative;z-index:1}
+.eroe p{font-size:1.15rem;max-width:36ch}
+.ventaglio{position:relative;aspect-ratio:10/7.4}
+.ventaglio img{position:absolute;width:36%;border-radius:8px;box-shadow:0 10px 24px #173a6b55;border:3px solid #fff}
+.colline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(80px,13vw,190px)}
+/* arrivi dal QR */
+.qr{background:var(--verde);color:#fff;padding-block:28px}
+.qr h2{color:#fff;font-size:1.35rem}
+.qr .in{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:14px;align-items:center}
+.qr a{background:#fff;border-radius:12px;padding:14px 18px;text-decoration:none;font-weight:700;min-height:64px;display:flex;align-items:center}
+.qr a:hover{background:var(--oro)}
+/* collane */
+.eta{display:grid;gap:18px;margin-top:28px}
+.collana{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:26px;align-items:center;border-radius:18px;padding:24px 28px;color:var(--testo)}
+.collana>.btn,.collana>.stato{justify-self:start}.collana strong.n{font-size:2.5rem;line-height:1;color:var(--blu);display:block;white-space:nowrap}
+.collana h3{font-size:1.45rem}
+.collana.a{background:#ffe39a}.collana.d{background:#ffd3bd}.collana.b{background:var(--cielo)}.collana.c{background:#d5efc9}
+.stato{display:inline-block;font-weight:700;font-size:.9rem;padding:5px 12px;border-radius:8px;background:#fff;color:#5b4700;border:2px dashed #c99a2e}
+/* album dei piccoli */
+.album{background:#ffe39a}
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.tre img{width:100%;aspect-ratio:532/588;object-fit:cover;border-radius:8px;border:3px solid #fff;box-shadow:0 5px 14px #173a6b33}
+.tre h3{margin:12px 0 2px;font-size:1.08rem}.tre p{margin:0 0 10px;font-size:.95rem}
+.sei{grid-template-columns:repeat(6,minmax(0,1fr))}.poi{margin-top:36px}
+.scuola{background:#ffd3bd}
+.livelli{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.livelli li{background:#fff;border-radius:14px;padding:18px}
+.livelli svg{width:100%;height:auto;fill:none;stroke:var(--blu);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;margin-bottom:12px}
+.livelli b{color:var(--rosso)}
+.geo{background:var(--cielo)}.col{background:#ffe39a}
+.geo .in,.col .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:center}.geo p,.col p{max-width:62ch}
+/* mondo vero */
+.vero{background:#d5efc9}
+.vero .due>div,.vero .due>div+div{background:#fff}
+.temi{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.album .temi li,.scuola .temi li{background:#fff}.temi li{background:#e9f6e2;border-radius:8px;padding:6px 12px}
+/* come funziona */
+.passi{background:#fff}
+.passi ol{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:p}
+.passi li{counter-increment:p}
+.passi li::before{content:counter(p);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:3px dashed var(--rosso);color:var(--rosso);font-weight:700;font-size:1.6rem;margin-bottom:14px}
+/* volumi */
+.tasti{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.tasti button{min-height:46px;padding:8px 20px;border-radius:12px;border:2px solid var(--blu);background:#fff;color:var(--blu);font:700 1rem Andika,Verdana,sans-serif;cursor:pointer}
+.tasti button[aria-pressed=true]{background:var(--blu);color:#fff}
+.libri{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 22px}
+.libro img{width:100%;aspect-ratio:520/669;object-fit:cover;border-radius:8px;box-shadow:0 5px 14px #173a6b33}
+.libro h3{margin:14px 0 4px}
+.libro ul{list-style:none;margin:0 0 12px;padding:0;font-size:.95rem;line-height:1.4}
+.libro li{margin-top:3px}
+/* passaporto */
+.pass{background:var(--blu);color:#fff}
+.pass h2{color:#fff}
+.pass .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center}
+.pagina{background:#fffdf5;color:var(--blu);border-radius:14px;padding:22px;box-shadow:0 0 0 8px #0f2b52}
+.pagina b{display:block;text-align:center;margin-bottom:14px}
+.pagina div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pagina span{aspect-ratio:1;border:2px dashed #7d93b5;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:.82rem;line-height:1.1;padding:4px}
+.pagina span.ok{border:3px solid var(--verde);color:var(--verde);font-weight:700;transform:rotate(-9deg)}
+/* app */
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.due>div{border-radius:18px;padding:28px;background:#ffe39a}.due>div+div{background:#d5efc9}
+/* guide */
+.guide{background:#fff}
+.guide .in{display:grid;grid-template-columns:minmax(0,1fr) 210px 210px;gap:30px;align-items:center}
+.guide img{border-radius:14px;border:2px solid var(--cielo)}
+/* domande */
+details{border-bottom:2px solid #ecdcb9;max-width:820px}
+summary{cursor:pointer;font-weight:700;color:var(--blu);padding:16px 0;font-size:1.1rem}
+details p{margin:0 0 18px}
+footer{background:var(--blu);color:#e3edf8;padding-block:34px}
+footer a{color:var(--oro)}
+@media(max-width:860px){
+.eroe .in,.pass .in{grid-template-columns:minmax(0,1fr)}
+.qr .in{grid-template-columns:minmax(0,1fr)}
+.collana{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px}.geo .in,.col .in{grid-template-columns:minmax(0,1fr);gap:28px}.geo .btn,.col .btn{justify-self:start}
+.passi ol,.livelli{grid-template-columns:repeat(2,minmax(0,1fr))}.sei{grid-template-columns:repeat(3,minmax(0,1fr))}
+.due{grid-template-columns:minmax(0,1fr)}
+.guide .in{grid-template-columns:repeat(2,minmax(0,1fr))}.guide .in>div{grid-column:1/-1}
+.barra .in{flex-wrap:wrap;gap:0 16px;padding-top:8px}.barra nav{margin:0 -6px;width:100%}
+html{scroll-padding-top:110px}
+}
+@media(max-width:480px){.tre{grid-template-columns:repeat(2,minmax(0,1fr))}.livelli{gap:12px}.livelli li{padding:12px}.libri{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.passi ol{grid-template-columns:minmax(0,1fr)}.passi li{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px}.passi li::before{grid-row:1/3}.pagina div{grid-template-columns:repeat(3,minmax(0,1fr))}.libro .btn{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-<p class="occhiello">SoulReef Lab · Libri e app per bambini</p>
-<h1>Le nostre collane</h1>
-<p><strong>Favole dal Mondo</strong> è la geografia per bambini fino alla prima e seconda elementare: il primo giro del mondo, paese per paese, con le favole di ogni nazione da leggere e colorare.</p>
-<span class="badge">Età 5–7 anni · a 5 si ascolta e si colora, a 6–7 si legge da soli</span>
+<div class="barra"><div class="in"><b>SoulReef Lab</b>
+<nav aria-label="Sezioni"><a href="#impara">Impara a Colorare</a><a href="#disegno">Scuola di disegno</a><a href="#favole">Favole dal Mondo</a><a href="#mondovero">Mondo Vero</a><a href="#genitori">Per i genitori</a></nav></div></div>
+
+<header class="eroe"><div class="in">
+<div><h1>Il giro del mondo, una favola alla volta</h1>
+<p>Libri da leggere e colorare per bambini dai 2 ai 9 anni. Scegli un paese, ascolta le sue storie e raccogli i timbri nel passaporto.</p>
+<div class="fila"><a class="btn" href="#volumi">Scegli un paese</a><a class="btn oro" href="#passaporto">Stampa il passaporto gratis</a></div></div>
+<div class="ventaglio" id="ventaglio" aria-hidden="true"></div></div>
+<svg class="colline" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#a9d79a" d="M0 95C200 20 380 40 600 90S1000 130 1200 50V190H0Z"/><path fill="#6fb873" d="M0 130C260 70 420 150 680 130S1050 90 1200 125V190H0Z"/><path fill="#1f7a50" d="M0 168C300 130 520 180 760 165S1100 150 1200 172V190H0Z"/></svg>
 </header>
-<nav>
-<a href="#favole">Favole dal Mondo</a><a href="#europa">Europa</a><a href="#app">App gratuita</a><a href="#passaporto">Passaporto</a><a href="#coloriamo">Coloriamo!</a><a href="#prescolari">Impara a Colorare</a><a href="#guide">Nino e Lina</a>
-</nav>
-<main>
 
-<section id="favole">
-<h2>Favole dal Mondo da Leggere e Colorare</h2>
-<p class="sotto">Ogni volume è un viaggio in un paese: mappa da colorare, bandiera, capitale, mare e monti, la parola di saluto e <strong>3 favole complete</strong> di quella nazione, con disegni grandi da colorare, giochi e un timbro da ritagliare per il passaporto del continente. 110 pagine, linee spesse e aree grandi.</p>
-<div class="passaporti" aria-label="Passaporti da collezionare">
-<span>Passaporto Europeo</span><span>Passaporto Americano</span><span>Passaporto Africano</span><span>Passaporto Asiatico</span><span>Passaporto Oceaniano</span><span>Artide e Antartide speciali</span>
-</div>
-</section>
+<section class="qr" aria-labelledby="qrt"><div class="in"><h2 id="qrt">Hai inquadrato il QR di un libro? Parti da qui.</h2>
+<a href="#passaporto">Stampa il passaporto a colori</a><a href="#volumi">Trova il prossimo paese</a><a href="https://soulreef-lab.github.io/favole-dal-mondo/">Gioca con l’app di geografia</a></div></section>
 
-<section id="europa">
-<h2>Europa — 12 volumi, 36 favole</h2>
-<p class="sotto">La prima parte del giro del mondo: raccogli tutti i timbri e completa il Passaporto Europeo. I volumi arrivano su Amazon uno alla volta, a partire dall'Italia.</p>
-<div class="griglia" id="griglia-europa"></div>
-</section>
+<section id="collane"><div class="in"><h2>Quattro collane che crescono con i bambini</h2>
+<div class="eta">
+<article class="collana a"><strong class="n">2–6 anni</strong><div><h3>Impara a Colorare</h3><p>Gli album dei piccoli: linee spesse, aree grandi, poche parole e giochi semplici. Le lettere, i numeri, gli animali, la famiglia.</p></div><a class="btn" href="#impara">Vedi gli album</a></article>
+<article class="collana d"><strong class="n">2–9 anni</strong><div><h3>Scuola di disegno</h3><p>Dal primo cerchio al ritratto, in quattro livelli. Ogni libro riparte da dove finiva quello prima.</p></div><a class="btn" href="#disegno">Guarda i livelli</a></article>
+<article class="collana b"><strong class="n">5–7 anni</strong><div><h3>Favole dal Mondo</h3><p>La geografia raccontata con le favole. Ogni libro è un paese: mappa, bandiera, capitale, saluti, tre favole, giochi e timbri per il passaporto.</p></div><a class="btn" href="#favole">Parti per il viaggio</a></article>
+<article class="collana c"><strong class="n">5–9 anni</strong><div><h3>Mondo Vero</h3><p>Niente favole, solo fatti veri: storia, architettura, paesi e spazio, con disegni sempre più ricchi.</p></div><a class="btn" href="#mondovero">Scopri i temi</a></article>
+</div></div></section>
 
-<section id="america">
-<h2>America — in arrivo</h2>
-<p class="sotto">Il viaggio continua oltre oceano: Stati Uniti, Canada, Messico e Brasile sono i primi volumi del Passaporto Americano.</p>
-<div class="griglia" id="griglia-america"></div>
-</section>
+<section class="album" id="impara"><div class="in"><span id="prescolari"></span><h2>Impara a Colorare</h2><p class="intro">Si comincia a 2 anni con linee enormi e una parola sola, e si arriva pronti alla scuola.</p><div class="tre sei" id="l-impara"></div>
+<h3 class="poi">Li stiamo preparando</h3><ul class="temi" id="t-piccoli"></ul></div></section>
 
-<section id="app">
-<h2>App di geografia gratuita</h2>
-<div class="carte">
-<div class="carta"><h3>Esplora la mappa</h3><p>Mappa dei continenti, scheda di ogni paese, bandiera da colorare sullo schermo e parola di saluto con la voce. Giochi di geografia per la prima e seconda elementare.</p><a class="btn blu" href="https://soulreef-lab.github.io/favole-dal-mondo/">Apri l'app gratuita</a></div>
-<div class="carta" id="passaporto"><h3>Passaporto a colori da stampare</h3><p>Nel libro il passaporto è in bianco e nero: qui lo scarichi <strong>a colori, gratis</strong>, lo stampi a casa e incolli i timbri ritagliati dai volumi.</p><a class="btn oro" href="scarica/Passaporto-Europeo-a-colori-da-stampare.pdf">Scarica il Passaporto Europeo a colori</a><br><a class="btn" href="scarica/Passaporto-Americano-a-colori-da-stampare.pdf">Scarica il Passaporto Americano a colori</a></div>
-</div>
-</section>
+<section class="scuola" id="disegno"><div class="in"><h2>Scuola di disegno: la stessa casa, a ogni età</h2><p class="intro">Si guarda, si copia un passaggio alla volta, poi si prova da soli. Gli stessi soggetti tornano a ogni livello, così si vede quanto si è migliorati.</p><ol class="livelli"><li><svg viewBox="0 0 156 122" aria-hidden="true"><path d="M30 60h60v50H30zM24 60l36-34 36 34z"/></svg><b>2–4 anni</b><h3>Primi Disegni</h3><p>Punti, linee e cerchi. La casa è un quadrato e un triangolo.</p></li><li><svg viewBox="0 0 156 122" aria-hidden="true"><path d="M30 60h60v50H30zM24 60l36-34 36 34zM76 40V24h10v26M53 110V84h14v26M36 68h12v12H36zM72 68h12v12H72z"/></svg><b>4–6 anni</b><h3>Livello 2</h3><p>Le forme diventano figure. Arrivano porta, finestre e camino.</p></li><li><svg viewBox="0 0 156 122" aria-hidden="true"><path d="M30 60h60v50H30zM24 60l36-34 36 34zM76 40V24h10v26M53 110V84h14v26M36 68h12v12H36zM72 68h12v12H72zM42 68v12M36 74h12M78 68v12M72 74h12M8 110h144M124 110V84M124 84a15 15 0 1 1 .1 0M106 110V98M106 86a5 5 0 1 1-.1 0M100 100h12M140 18a8 8 0 1 1-.1 0M81 18c4-6 8 0 12-6"/></svg><b>5–7 anni</b><h3>Livello 3</h3><p>Figure complete e piccole scene. Intorno alla casa nasce un giardino.</p></li><li><svg viewBox="0 0 156 122" aria-hidden="true"><path fill="#173a6b" fill-opacity=".16" stroke="none" d="M74 56l54-10v52l-54 14zM20 116l54-4 54-14 24 6-60 14z"/><path d="M22 58l52-2v56l-52-6zM74 56l54-10v52l-54 14M16 60l28-36 36 33M44 24l56-8 34 32-54 9M92 17V6l9-1v11M38 108V80l14 0v29M28 66h10v9H28zM58 65h10v10H58zM86 66l12-2v13l-12 2zM106 62l12-2v13l-12 2zM92 65v13M112 61v13M4 112l18-6M128 98l24 6"/><path stroke-width="1.2" d="M50 28l30 26M60 26l32 27M70 25l34 26M80 23l36 26M90 21l36 27"/></svg><b>7–9 anni</b><h3>Livello 4</h3><p>Proporzioni, luce e ombra. La casa si vede anche di lato.</p></li></ol>
+<h3 class="poi">Per i più grandi, da colorare</h3><ul class="temi" id="t-grandi"></ul></div></section>
 
-<section id="coloriamo">
-<h2>Coloriamo! — album da colorare sul tablet</h2>
-<p class="sotto"><strong>31 album, 50 tavole ciascuno</strong>, in italiano e inglese. Tante tavole gratis da provare e album completo a <strong>0,99&nbsp;€</strong>. Si colora toccando lo schermo, si stampa in bianco e nero o a colori.</p>
-<a class="btn" href="https://soulreef-lab.github.io/tocca-e-colora/">Vai a Coloriamo!</a>
-</section>
+<section class="passi" id="favole"><div class="in"><h2>Favole dal Mondo: la geografia dai 5 ai 7 anni</h2><p class="intro">Il primo giro del mondo, per la prima e la seconda elementare. Ogni paese si impara con la sua mappa e si ricorda con le sue storie. A 5 anni si ascolta e si colora, a 6–7 si legge da soli.</p>
+<ol><li><h3>Scopri il paese</h3><p>Colora mappa e bandiera, conosci la capitale, impara a salutare.</p></li><li><h3>Leggi tre favole</h3><p>Un disegno grande da colorare per ogni scena.</p></li><li><h3>Gioca</h3><p>Labirinti, ombre e differenze legati alla storia.</p></li><li><h3>Incolla il timbro</h3><p>Coloralo, ritaglialo con un adulto e mettilo nel passaporto.</p></li></ol></div></section>
 
-<section id="prescolari">
-<h2>Impara a Colorare — per i più piccoli</h2>
-<p class="sotto">La collana prescolare, dai <strong>2 ai 6 anni</strong>: disegni enormi con linee spesse, una parola gigante da colorare in ogni pagina e giochi semplici. La porta d'ingresso prima del giro del mondo: Primi Disegni, Le Quattro Stagioni, Fattoria e Campagna, Impara le Lettere, Numeri e Forme, Animali del Mondo.</p>
-<span class="stato presto">In arrivo su Amazon</span>
-</section>
+<section id="volumi"><div class="in"><h2>Dove andiamo oggi?</h2><p class="intro" id="conta"></p>
+<span id="europa"></span><div class="tasti" id="tasti" role="group" aria-label="Filtra per continente"></div>
+<div class="libri" id="libri"></div></div></section>
 
-<section id="guide">
-<h2>Nino e Lina, le nostre guide</h2>
-<div class="guide">
-<img src="img/nino.jpg" alt="Nino, il riccio viaggiatore">
-<img src="img/lina.jpg" alt="Lina, la volpe inventrice">
-<p class="sotto"><strong>Nino</strong> il riccio viaggiatore e <strong>Lina</strong> la volpe inventrice accompagnano i bambini in ogni viaggio, insieme alle guide di ogni paese. Li trovi nei libri, nell'app di geografia e presto nelle loro storie.</p>
-</div>
-</section>
+<section class="pass" id="passaporto"><div class="in"><div><h2>Il passaporto si riempie viaggio dopo viaggio</h2>
+<p>Ogni favola ha il suo timbro. Nel libro il passaporto è in bianco e nero: qui lo scarichi a colori, gratis, e lo stampi a casa.</p>
+<div class="fila"><a class="btn oro" href="https://soulreef-lab.github.io/collane/scarica/Passaporto-Europeo-a-colori-da-stampare.pdf">Passaporto Europeo (PDF)</a><a class="btn oro" href="https://soulreef-lab.github.io/collane/scarica/Passaporto-Americano-a-colori-da-stampare.pdf">Passaporto Americano (PDF)</a></div></div>
+<div class="pagina" aria-hidden="true"><b>Passaporto Europeo</b><div id="timbri"></div></div></div></section>
 
-</main>
-<footer>
-<p>Questa pagina si aggiorna con ogni nuovo volume: il QR nei libri porta sempre qui.</p>
-<p>Niente account, niente pubblicità, niente tracciamento. · <a href="https://soulreef-lab.github.io/favole-dal-mondo/">App geografia</a> · <a href="https://soulreef-lab.github.io/tocca-e-colora/">Coloriamo!</a></p>
-</footer>
-<script>
-// === LINK AMAZON: aggiornare qui quando i volumi sono pubblicati (null = in arrivo) ===
-const LINK_AMAZON = {
-  "italia": null, "francia": null, "germania": null, "regno-unito": null,
-  "danimarca": null, "svezia": null, "svizzera": null, "grecia": null,
-  "spagna": null, "norvegia": null, "irlanda": null, "paesi-bassi": null,
-  "stati-uniti": null, "canada": null, "messico": null, "brasile": null
-};
-const EUROPA = [
- ["italia","Italia","Il Gatto con gli stivali · Cenerentola napoletana · Giufà"],
- ["francia","Francia","Cappuccetto Rosso · La Bella e la Bestia · Pollicino"],
- ["germania","Germania","Biancaneve · Hansel e Gretel · I Musicanti di Brema"],
- ["regno-unito","Regno Unito","I Tre Porcellini · Jack e il fagiolo magico · Riccioli d'oro"],
- ["danimarca","Danimarca","La Sirenetta · Il Brutto Anatroccolo · Il Soldatino di Stagno"],
- ["svezia","Svezia","Il Tomte e la fattoria · La Principessa e la Montagna di Vetro · I Tre Cani"],
- ["svizzera","Svizzera","Heidi · Guglielmo Tell · I Gogwärgini della Val Binn"],
- ["grecia","Grecia","Le favole di Esopo in tre viaggi"],
- ["spagna","Spagna","Don Chisciotte per bambini · Juan senza paura · La topina presuntuosa"],
- ["norvegia","Norvegia","I tre capretti Gruff · A est del sole e a ovest della luna · Askeladden"],
- ["irlanda","Irlanda","Il Folletto e la Pentola d'Oro · Il Salmone della Conoscenza · Oisin"],
- ["paesi-bassi","Paesi Bassi","Il ragazzo e la diga · Hans Brinker · La cicogna d'Olanda"]
+<section class="geo" id="app"><div class="in"><div><h2>Il viaggio continua nell’app di geografia</h2><p>Gratuita, per ripassare giocando i paesi dei libri: la mappa dei continenti, la scheda di ogni paese, la bandiera da colorare e il saluto da ascoltare.</p></div><a class="btn" href="https://soulreef-lab.github.io/favole-dal-mondo/">Apri l’app</a></div></section>
+
+<section class="guide" id="guide"><div class="in"><div><h2>Nino e Lina, compagni di viaggio</h2><p>Nino, il riccio viaggiatore, e Lina, la volpe inventrice, accompagnano i bambini insieme alle guide di ogni paese.</p></div><img src="img/nino.jpg" alt="Nino, il riccio viaggiatore, in sei pose da colorare" loading="lazy"><img src="img/lina.jpg" alt="Lina, la volpe inventrice, in sei pose da colorare" loading="lazy"></div></section>
+
+<section id="mondovero" class="vero"><div class="in"><h2>Mondo Vero: i fatti veri, dai 5 ai 9 anni</h2><p class="intro">Come si viveva, come si costruisce, dove siamo. La collana è in preparazione: questi sono alcuni dei primi temi.</p>
+<div class="due"><div><h3>Primo livello, 5–7 anni</h3><p>Poche righe da leggere, scene complete.</p><ul class="temi" id="t-vero1"></ul></div><div><h3>Secondo livello, 7–9 anni</h3><p>Dati veri, confronti e disegni ricchi di dettagli.</p><ul class="temi" id="t-vero2"></ul></div></div></div></section>
+
+<section class="col" id="coloriamo"><div class="in"><div><h2>Coloriamo!, gli album sul tablet</h2><p>31 album da 50 tavole, in italiano e inglese. Si colora toccando lo schermo e si stampa. Tante tavole gratis; l’album completo costa 0,99&nbsp;€.</p></div><a class="btn" href="https://soulreef-lab.github.io/tocca-e-colora/">Prova le tavole gratis</a></div></section>
+
+<section id="genitori"><div class="in"><h2>Per i genitori</h2>
+<details open><summary>Da quale libro si comincia?</summary><p>Da quello che incuriosisce di più: ogni volume è completo e si legge da solo. Il passaporto si riempie in qualsiasi ordine.</p></details>
+<details><summary>Mio figlio non legge ancora: va bene lo stesso?</summary><p>Sì. A 5 anni si ascolta la favola e si colora la scena, a 6–7 anni si prova a leggere da soli. Per i più piccoli c’è Impara a Colorare, dai 2 anni.</p></details>
+<details><summary>Serve registrarsi?</summary><p>No. Niente account, niente pubblicità, niente tracciamento.</p></details>
+</div></section>
+
+<footer><div class="in"><p>Questa pagina si aggiorna con ogni nuovo volume: il QR nei libri porta sempre qui.</p><p><a href="https://soulreef-lab.github.io/favole-dal-mondo/">App di geografia</a> · <a href="https://soulreef-lab.github.io/tocca-e-colora/">Coloriamo!</a></p></div></footer>
+
+<script>{
+// === ELENCO VOLUMI: l'unica parte da aggiornare ===
+// [file immagine, nome, continente, [favole], link Amazon]   link = null -> "In arrivo"
+const VOLUMI=[
+["italia","Italia","Europa",["Il Gatto con gli stivali","Cenerentola napoletana","Giufà"],null],
+["francia","Francia","Europa",["Cappuccetto Rosso","La Bella e la Bestia","Pollicino"],null],
+["germania","Germania","Europa",["Biancaneve","Hansel e Gretel","I Musicanti di Brema"],null],
+["regno-unito","Regno Unito","Europa",["I Tre Porcellini","Jack e il fagiolo magico","Riccioli d’oro e i tre orsi"],null],
+["danimarca","Danimarca","Europa",["La Sirenetta","Il Brutto Anatroccolo","Il Soldatino di Stagno"],null],
+["svezia","Svezia","Europa",["Il Tomte e la fattoria","La Principessa e la Montagna di Vetro","I Tre Cani"],null],
+["svizzera","Svizzera","Europa",["Heidi","Guglielmo Tell","I Gogwärgini della Val Binn"],null],
+["grecia","Grecia","Europa",["La lepre e la tartaruga","Il leone e il topolino","Il topo di campagna e di città"],null],
+["spagna","Spagna","Europa",["Don Chisciotte","Juan senza paura","La topina presuntuosa"],null],
+["norvegia","Norvegia","Europa",["I tre capretti Gruff","A est del sole e a ovest della luna","Askeladden"],null],
+["irlanda","Irlanda","Europa",["Il Folletto e la Pentola d’Oro","Il Salmone della Conoscenza","Oisin e la Terra dei Giovani"],null],
+["paesi-bassi","Paesi Bassi","Europa",["Il ragazzo e la diga","Hans Brinker","Perché la cicogna ama l’Olanda"],null],
+["stati-uniti","Stati Uniti","America",["Il Mago di Oz","Johnny Appleseed","Paul Bunyan"],null],
+["canada","Canada","America",["Anna dai capelli rossi","Ti-Jean","La leggenda dell’aurora boreale"],null],
+["messico","Messico","America",["Il Coniglio sulla Luna","Popocatépetl e Iztaccíhuatl","Coyote e Coniglio"],null],
+["brasile","Brasile","America",["Saci Pererê","Curupira","Il Boto rosa"],null]
 ];
-const AMERICA = [
- ["stati-uniti","Stati Uniti","Il Mago di Oz · Johnny Appleseed · Paul Bunyan"],
- ["canada","Canada","Anna dai capelli rossi · Ti-Jean · L'aurora boreale"],
- ["messico","Messico","Il Coniglio sulla Luna · Popocatépetl e Iztaccíhuatl · Coyote e Coniglio"],
- ["brasile","Brasile","Saci Pererê · Curupira · Il Boto rosa"]
-];
-function scheda([slug,nome,favole]){
-  const link = LINK_AMAZON[slug];
-  const stato = link
-    ? '<a class="btn" href="'+link+'">Vedi su Amazon</a>'
-    : '<span class="stato">In arrivo su Amazon</span>';
-  return '<article class="libro"><img src="img/'+slug+'.jpg" alt="Copertina Favole dal Mondo '+nome+'" loading="lazy"><h3>'+nome+'</h3><p>'+favole+'</p>'+stato+'</article>';
-}
-document.getElementById('griglia-europa').innerHTML = EUROPA.map(scheda).join('');
-document.getElementById('griglia-america').innerHTML = AMERICA.map(scheda).join('');
-</script>
-</body>
-</html>
+// Impara a Colorare: [file immagine, titolo, eta' in copertina, link Amazon]
+const IMPARA=[["primi-disegni","Primi Disegni","2–4 anni",null],["animali-del-mondo","Animali del Mondo","3–5 anni",null],["numeri-forme","Numeri e Forme","3–5 anni",null],["quattro-stagioni","Le Quattro Stagioni","4–6 anni",null],["fattoria-campagna","Fattoria e Campagna","4–6 anni",null],["impara-lettere","Impara le Lettere","4–6 anni",null]];
+// Temi in preparazione: solo una scelta, si aggiungono qui
+const TEMI={'t-piccoli':["La mia famiglia","Case nel mondo","Quando mamma e papà erano piccoli","Quando i nonni erano piccoli","Dinosauri","Il cielo e i pianeti"],
+'t-grandi':["Mandala","Macchine da lavoro e di soccorso","Danza e spettacolo"],
+'t-vero1':["Preistoria","Medioevo","Pirati","Ponti","Trasporti e stazioni"],
+'t-vero2':["Egizi","Greci","Romani","Stadi","Il giro del mondo","Lo spazio"]};
+const $=i=>document.getElementById(i),cont=[...new Set(VOLUMI.map(v=>v[2]))],usciti=VOLUMI.filter(v=>v[4]).length;
+const mostra=c=>{
+ $('libri').innerHTML=VOLUMI.filter(v=>c==='Tutti'||v[2]===c).map(([s,n,,f,l])=>`<article class="libro"><img src="img/${s}.jpg" alt="Copertina di Favole dal Mondo ${n}" loading="lazy" width="520" height="669"><h3>${n}</h3><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${l?`<a class="btn amz" href="${l}">Vedi su Amazon</a>`:'<span class="stato">In arrivo</span>'}</article>`).join('');
+ $('tasti').innerHTML=[...cont,'Tutti'].map(x=>`<button type="button" aria-pressed="${x===c}" data-c="${x}">${x} (${x==='Tutti'?VOLUMI.length:VOLUMI.filter(v=>v[2]===x).length})</button>`).join('')};
+$('tasti').onclick=e=>{const c=e.target.dataset.c;if(c){mostra(c);$('tasti').querySelector(`[data-c="${c}"]`).focus()}};
+$('conta').textContent=`${VOLUMI.length} paesi e ${VOLUMI.length*3} favole tra Europa e America. `+(usciti?(usciti===1?'Un volume è già su Amazon':`${usciti} volumi sono già su Amazon`)+', gli altri arrivano uno alla volta.':'I volumi arrivano su Amazon uno alla volta, a partire dall’Italia. Poi toccherà ad Africa, Asia, Oceania e ai Poli.');
+$('timbri').innerHTML=VOLUMI.filter(v=>v[2]==='Europa').map(v=>`<span class="${['italia','irlanda','grecia'].includes(v[0])?'ok':''}">${v[1]}</span>`).join('');
+$('ventaglio').innerHTML=[['norvegia',0,17,-13],['messico',64,17,13],['francia',15,8,-7],['irlanda',49,8,7],['italia',32,2,0]].map(([s,x,y,r])=>`<img src="img/${s}.jpg" alt="" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">`).join('');
+const bottone=l=>l?`<a class="btn amz" href="${l}">Vedi su Amazon</a>`:'<span class="stato">In arrivo</span>';
+$('l-impara').innerHTML=IMPARA.map(([s,n,e,l])=>`<article><img src="img/${s}.jpg" alt="Copertina di ${n}" loading="lazy" width="532" height="588"><h3>${n}</h3><p>${e}</p>${bottone(l)}</article>`).join('');
+for(const [i,A] of Object.entries(TEMI))$(i).innerHTML=A.map(x=>`<li>${x}</li>`).join('');
+mostra('Europa');
+}</script>
+</body></html>
